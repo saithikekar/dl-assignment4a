@@ -1,7 +1,7 @@
 # owner: path c (q9)
-# a gaussian prior with its own mean and full covariance
-#   kl(mean, logvar) -> (batch,)  kl from N(mean, diag(exp(logvar))) to this prior
-#   sample(n)        -> z (n, latent_dim)
+# gaussian prior with its own mean and full covariance
+# kl(mean, logvar) returns the kl from the encoder gaussian to this prior, one value per image
+# sample(n) returns n latent vectors
 
 
 class GaussianPrior:

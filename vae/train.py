@@ -1,5 +1,4 @@
 # owner: path b (q6)
-# the training loop
 
 import csv
 import os
@@ -14,25 +13,20 @@ KEYS = ['train_loss', 'train_rec', 'train_kl', 'val_loss', 'val_rec', 'val_kl']
 
 
 def run_epoch(model, loader, out='bernoulli', kl_fn=kl, optimizer=None):
-    """
-    one pass over the data
-    with an optimizer it trains, without one it only measures (validation)
-
-    returns the mean per image of: loss, reconstruction term, kl term
-    """
+    # one pass over the data. trains if an optimizer is given, otherwise only evaluates
+    # returns loss, rec and kl as the mean per image
     training = optimizer is not None
     model.train(training)
     device = next(model.parameters()).device
 
     sum_rec, sum_kl, n = 0.0, 0.0, 0
 
-    # no gradients needed for validation
     with torch.set_grad_enabled(training):
         for x, _ in loader:
             x = x.to(device)
             target = make_target(x, out)
 
-            # the bernoulli model gets the binarized image as input, the categorical one the grey image
+            # bernoulli model sees the binarized image, categorical the grey image
             inp = target if out == 'bernoulli' else x
 
             probs, mean, logvar = model(inp)
@@ -43,7 +37,7 @@ def run_epoch(model, loader, out='bernoulli', kl_fn=kl, optimizer=None):
                 loss.backward()
                 optimizer.step()
 
-            # add up per image, so a smaller last batch is counted correctly
+            # sum per image so a smaller last batch is counted right
             sum_rec += rec.sum().item()
             sum_kl += kld.sum().item()
             n += x.shape[0]
@@ -52,12 +46,7 @@ def run_epoch(model, loader, out='bernoulli', kl_fn=kl, optimizer=None):
 
 
 def train(model, train_loader, val_loader, epochs=30, lr=1e-3, kl_fn=kl, log_path=None, out='bernoulli'):
-    """
-    trains the vae with adam and returns the history:
-    a dict of lists (one value per epoch) with the keys
-    train_loss, train_rec, train_kl, val_loss, val_rec, val_kl
-    all values are in nats per image
-    """
+    # returns history: a dict of lists, one value per epoch, in nats per image
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     history = {key: [] for key in KEYS}
 
@@ -79,7 +68,7 @@ def train(model, train_loader, val_loader, epochs=30, lr=1e-3, kl_fn=kl, log_pat
 
 
 def save_history(history, log_path):
-    # one row per epoch, so the numbers in the report can be looked up later
+    # csv with one row per epoch
     folder = os.path.dirname(log_path)
     if folder:
         os.makedirs(folder, exist_ok=True)

@@ -68,7 +68,7 @@ assert torch.allclose(rec, ref, atol=1e-2), diff
 report(f'check 2 OK: bernoulli term equals summed binary cross-entropy (max difference {diff:.1e})')
 
 # check 3: a case we can compute by hand
-# all pixel probabilities 0.5 and a standard normal posterior -> loss = 784 * ln 2, kl = 0
+# all pixel probabilities 0.5 and a standard normal posterior, then loss = 784 * ln 2 and kl = 0
 half = torch.full((batch, 1, 28, 28), 0.5)
 zeros = torch.zeros(batch, k)
 loss_h, rec_h, kld_h = elbo_loss(half, target, zeros, zeros)
@@ -76,7 +76,7 @@ want = 784 * math.log(2)
 assert abs(loss_h.item() - want) < 1e-2 and kld_h.abs().max().item() == 0
 report(f'check 3 OK: p = 0.5 everywhere gives loss {loss_h.item():.2f}, by hand 784 * ln 2 = {want:.2f} (so pixels are summed, not averaged)')
 
-# check 4: the categorical version. uniform probabilities -> 784 * ln 256 per image
+# check 4: the categorical version. uniform probabilities give 784 * ln 256 per image
 uniform = torch.full((batch, 1, 28, 28, 256), 1 / 256)
 grey = torch.randint(0, 256, (batch, 1, 28, 28))
 loss_c, rec_c, kld_c = elbo_loss(uniform, grey, zeros, zeros, out='categorical')
@@ -107,7 +107,7 @@ for step in range(200):
     optimizer.step()
 end = loss.item()
 assert end < 0.7 * start, (start, end)
-report(f'check 6 OK: one batch, 200 steps with {name}: loss {start:.1f} -> {end:.1f} (rec {rec.mean().item():.1f}, kl {kld.mean().item():.1f})')
+report(f'check 6 OK: one batch, 200 steps with {name}: loss went from {start:.1f} to {end:.1f} (rec {rec.mean().item():.1f}, kl {kld.mean().item():.1f})')
 
 # check 7: one validation pass with the training loop code, on a new untrained model
 model, name = get_model()

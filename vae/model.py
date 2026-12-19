@@ -1,7 +1,8 @@
 # owner: path a (q5)
-# the vae: encoder + sample + decoder
-#   forward(x)          -> probs, mean, logvar   (used for training)
-#   sample(n=16, z=None) -> images (n, 1, 28, 28), z comes from N(0, I) unless z is given
+# the vae, encoder + sample + decoder
+# forward(x) returns probs, mean, logvar and is used for training
+# sample(n, z) returns n images with shape (n, 1, 28, 28)
+# z comes from a standard normal if no z is given
 
 from torch import nn
 

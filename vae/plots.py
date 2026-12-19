@@ -1,9 +1,5 @@
 # owner: path c
-# all figure functions, every one saves a png to the given path
-#   show_grid(images, path, nrow=8, title=None)
-#   plot_curves(history, path)
-#   latent_scatter(z, labels, path, title=None)
-#   latent_images(z, images, path, title=None)
+# all figure functions, each one saves a png to the given path
 
 
 def show_grid(images, path, nrow=8, title=None):

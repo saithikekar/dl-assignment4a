@@ -1,8 +1,8 @@
 # owner: path a (q1)
-# decoder: z (batch, latent_dim) -> pixel probabilities, no sampling in forward
-#   out='bernoulli'   -> sigmoid, shape (batch, 1, 28, 28)
-#   out='categorical' -> softmax over the last dimension, shape (batch, 1, 28, 28, 256)
-#                        (log_categorical in helpers_4a.py needs the 256 classes in the last dimension)
+# decoder, takes z and returns pixel probabilities. no sampling in forward
+# bernoulli: sigmoid, output shape (batch, 1, 28, 28)
+# categorical: softmax over the last dim, output shape (batch, 1, 28, 28, 256)
+# the classes have to be in the last dim, log_categorical in helpers_4a.py needs that
 
 from torch import nn
 
@@ -17,6 +17,5 @@ class Decoder(nn.Module):
         raise NotImplementedError('path a fills this in')
 
     def sample_pixels(self, probs):
-        # draws an image from the output distribution
-        # returns values from 0 to 1, shape (batch, 1, 28, 28)
+        # draws an image from the output distribution, values from 0 to 1, shape (batch, 1, 28, 28)
         raise NotImplementedError('path a fills this in')

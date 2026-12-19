@@ -1,5 +1,6 @@
 # owner: path a (q2)
-# encoder: x (batch, 1, 28, 28) -> mean (batch, latent_dim), logvar (batch, latent_dim)
+# encoder, takes x with shape (batch, 1, 28, 28)
+# returns mean and logvar, both with shape (batch, latent_dim)
 
 from torch import nn
 
