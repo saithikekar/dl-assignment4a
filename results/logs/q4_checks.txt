@@ -1,0 +1,5 @@
+shapes: sample gives (16, 20), kl gives (16,)
+check 1 OK: kl is 0 for mean 0 and logvar 0 (max value 0.0e+00)
+check 2 OK: kl matches torch.distributions (max difference 3.8e-06), all values >= 0
+check 3 OK: 100000 samples, wanted mean [1.5, -2.0] got [1.498, -2.009], wanted var [1.0, 2.718] got [0.995, 2.73]
+check 4 OK: after backward both mean and logvar have a gradient (dz/dmean = 1 everywhere)
