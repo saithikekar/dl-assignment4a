@@ -1,6 +1,6 @@
 # Deep Learning assignment 4A: variational auto-encoders
 
-This is the code for our report. Group: Rucha Kelkar, Sai Nilesh Thikekar and Bhavana.
+This is the code for our report. Group: Rucha Kelkar, Sai Nilesh Thikekar and Bhuvaneswari Srinivasan.
 
 ## Setup
 
@@ -49,4 +49,4 @@ notes/               notes we kept while working
 
 - All runs use seed 0.
 - The trained weights are not in the repo. The options `--figures-only` (Q7) and `--plots-only` (Q8, Q9) only work after a full run, because that run saves the weights in `results/models/`.
-- The comments "path a", "path b" and "path c" at the top of the files say who wrote them: Rucha did Q1, Q2, Q5 and Q7, Sai did Q3, Q4 and Q6, and Bhavana did Q8 and Q9.
+- The comments "path a", "path b" and "path c" at the top of the files say who wrote them: Rucha did Q1, Q2, Q5 and Q7, Sai did Q3, Q4 and Q6, and Bhuvaneswari did Q8 and Q9.
