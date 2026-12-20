@@ -3,5 +3,5 @@ check 2 OK: bernoulli term equals summed binary cross-entropy (max difference 6.
 check 3 OK: p = 0.5 everywhere gives loss 543.43, by hand 784 * ln 2 = 543.43 (so pixels are summed, not averaged)
 check 4 OK: categorical with uniform probabilities gives 4347.42, by hand 784 * ln 256 = 4347.42
 check 5 OK: 50000 train and 10000 validation images, x has shape (64, 1, 28, 28) in [0, 1], the bernoulli target is 0 or 1
-check 6 OK: one batch, 200 steps with a small stand-in vae (vae/model.py is not filled in yet): loss went from 550.9 to 70.8 (rec 40.9, kl 29.9)
+check 6 OK: one batch, 200 steps with the real vae from vae/model.py: loss went from 550.9 to 70.8 (rec 40.9, kl 29.9)
 check 7 OK: untrained model on the validation set: loss 550.2 per image (784 * ln 2 = 543.4 is what random guessing gives)
